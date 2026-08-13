@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Full-Stack Developer</title>
+  <meta name="description" content="Computer Science student and aspiring full-stack developer. React, Svelte, Nest.js, PostgreSQL, MongoDB." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span>Your Name</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero container" id="top">
+      <p class="eyebrow reveal">Computer Science Student · Singapore</p>
+      <h1 class="hero-title reveal">
+        I build full-stack web apps —<br />and I'm <em>looking to learn</em> in a real team.
+      </h1>
+      <p class="hero-lede reveal">
+        Final-year Diploma in Information Technology student. I build with React and TypeScript on the
+        front end, Nest.js and Express on the back end, with PostgreSQL and MongoDB behind them —
+        including a three-app event platform and a language-learning app with spaced repetition.
+        Looking for an internship where I can ship real features and learn from people who've done it
+        longer.
+      </p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#work">See my projects</a>
+        <a class="btn btn-ghost" href="mailto:yourname@example.com">Contact me</a>
+      </div>
+      <ul class="hero-links reveal" aria-label="Profiles">
+        <li><a href="https://github.com/Purebloodhuman" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="resume.pdf">Résumé (PDF)</a></li>
+      </ul>
+      <p class="availability reveal">
+        <span class="dot" aria-hidden="true"></span>
+        Available for a full-time internship from May 2026 · 6 months
+      </p>
+    </section>
+
+    <!-- Projects -->
+    <section class="section container" id="work">
+      <header class="section-head reveal">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-sub">
+          Things I've built to teach myself the stack. Every one of them is on GitHub — happy to walk
+          through the code and the parts I'd do differently now.
+        </p>
+      </header>
+
+      <div class="project-grid">
+        <article class="card card-feature reveal">
+          <div class="card-top">
+            <h3 class="card-title"><a href="https://github.com/Purebloodhuman/pulse-event-platform" target="_blank" rel="noopener">Pulse — Event Engagement Platform</a></h3>
+            <span class="card-year">2026</span>
+          </div>
+          <p class="card-body">
+            Three connected apps on one Nest.js API: an organiser dashboard for building campaigns, a
+            touch kiosk for participants at the booth, and a live leaderboard for projection on a big
+            screen.
+          </p>
+          <p class="card-body">
+            The interesting part was the prize draw. Prizes are embedded in the campaign document rather
+            than a separate collection, so a claim is a single conditional atomic update — concurrent
+            requests can't oversell a limited pool. Analytics run server-side through a MongoDB
+            <code>$facet</code> aggregation, and player data is denormalised onto play records so the
+            dashboard queries don't need joins. Polling instead of WebSockets, because the serverless
+            deployment wouldn't hold connections.
+          </p>
+          <ul class="tags">
+            <li>Nest.js 11</li><li>MongoDB</li><li>React 19</li><li>TypeScript</li><li>Vite</li><li>Tailwind</li><li>Vercel</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/Purebloodhuman/pulse-event-platform" target="_blank" rel="noopener">Source</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top">
+            <h3 class="card-title"><a href="https://github.com/Purebloodhuman/learn_songs" target="_blank" rel="noopener">Learn Songs</a></h3>
+            <span class="card-year">2026</span>
+          </div>
+          <p class="card-body">
+            Learn a language from the songs you already listen to. Import lyrics, turn words into
+            flashcards, and review them on a SuperMemo-2 spaced repetition schedule.
+          </p>
+          <p class="card-body">
+            A monorepo: React client, Express API, and a shared package holding the types and validation
+            schemas both sides use, so a change to a contract breaks the build instead of production.
+            PostgreSQL via Prisma, JWT auth, and indexes chosen for the two queries that actually run
+            hot — due cards per user, and vocabulary by language. Unit and integration tests, with the
+            test database in Docker.
+          </p>
+          <ul class="tags">
+            <li>TypeScript</li><li>React</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>Vitest</li><li>Docker</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/Purebloodhuman/learn_songs" target="_blank" rel="noopener">Source</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top">
+            <h3 class="card-title"><a href="https://github.com/Purebloodhuman/AI_srt_translator" target="_blank" rel="noopener">AI Subtitle Translator</a></h3>
+            <span class="card-year">2026</span>
+          </div>
+          <p class="card-body">
+            Drop in an <code>.srt</code> file, pick a language, get a translated one back — then fix it
+            by hand in a side-by-side editor with video preview and timestamp editing.
+          </p>
+          <p class="card-body">
+            I wrote the SRT parser and serialiser myself rather than pulling a library, so the round trip
+            preserves formatting exactly. Translation goes through the Gemini API with duplicate
+            detection to avoid re-sending lines that already have a good translation. Users bring their
+            own API key, which stays in the browser.
+          </p>
+          <ul class="tags">
+            <li>React</li><li>Vite</li><li>Gemini API</li><li>Context API</li><li>Vitest</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/Purebloodhuman/AI_srt_translator" target="_blank" rel="noopener">Source</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section container" id="skills">
+      <header class="section-head reveal">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-sub">An honest snapshot — what I can work in today, and what I'm still growing into.</p>
+      </header>
+
+      <div class="skill-grid">
+        <div class="skill-block reveal">
+          <h3 class="side-title">Built projects with</h3>
+          <ul class="chips">
+            <li>TypeScript</li><li>JavaScript</li><li>React</li><li>Nest.js</li><li>Express</li>
+            <li>Node.js</li><li>REST APIs</li><li>PostgreSQL</li><li>MongoDB</li><li>Prisma</li>
+            <li>Tailwind</li><li>Vite</li><li>HTML / CSS</li><li>Git</li>
+          </ul>
+        </div>
+
+        <div class="skill-block reveal">
+          <h3 class="side-title">Working knowledge</h3>
+          <ul class="chips">
+            <li>Vitest</li><li>Docker</li><li>Prisma migrations</li><li>JWT auth</li>
+            <li>Vercel</li><li>Mongoose</li><li>Gemini API</li>
+          </ul>
+        </div>
+
+        <div class="skill-block reveal">
+          <h3 class="side-title">Currently learning</h3>
+          <ul class="chips chips-muted">
+            <li>Svelte</li><li>CI/CD</li><li>Web security</li><li>Unity (C#)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section container" id="about">
+      <header class="section-head reveal">
+        <h2 class="section-title">About</h2>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I got into programming by building a small site for my family's business, badly. It worked,
+            people used it, and then it broke — and figuring out why taught me more than the tutorial
+            ever did. That's been the pattern since: build the thing, break it, understand it.
+          </p>
+          <p>
+            Most of my learning has been self-directed on top of coursework. I'm past the stage of
+            copying code I don't understand, and I've started caring about the things that don't show up
+            in a demo — validating input properly, naming things so the next person can follow, writing
+            the error message I'd want to receive at 2am.
+          </p>
+          <p>
+            What I want from an internship is straightforward: real code review, real deadlines, and
+            people who'll tell me when I've done something the hard way. I also want to pick up Unity and
+            C# — immersive work is genuinely interesting to me, and I'd rather learn it beside people who
+            already build it than alone from videos.
+          </p>
+        </div>
+
+        <div class="about-side reveal">
+          <h3 class="side-title">At a glance</h3>
+          <ul class="skill-list">
+            <li><span>Studying</span><span>Dip. in Information Technology</span></li>
+            <li><span>Graduating</span><span>April 2026</span></li>
+            <li><span>Focus</span><span>Full-stack web development</span></li>
+            <li><span>Based in</span><span>Singapore</span></li>
+            <li><span>Languages</span><span>English, Mandarin</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Background -->
+    <section class="section container" id="background">
+      <header class="section-head reveal">
+        <h2 class="section-title">Background</h2>
+      </header>
+
+      <ol class="timeline">
+        <li class="timeline-item reveal">
+          <div class="timeline-when">2023 — 2026</div>
+          <div class="timeline-what">
+            <h3>Diploma in Information Technology · Your Polytechnic</h3>
+            <p>
+              Coursework in web development, databases, object-oriented programming, and software
+              engineering practice. Most of what's in the projects above I taught myself alongside it —
+              the course gave me the fundamentals, and building things gave me the rest.
+            </p>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <div class="timeline-when">2025</div>
+          <div class="timeline-what">
+            <h3>Hackathon Participant · 24-hour Student Build</h3>
+            <p>
+              Shipped a working prototype with three strangers in a day. Learned more about splitting
+              work and merging without conflicts than about code — and that a rough thing that runs beats
+              a clean thing that doesn't.
+            </p>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <div class="timeline-when">2024 — Present</div>
+          <div class="timeline-what">
+            <h3>Part-Time Work · Retail / F&amp;B</h3>
+            <p>
+              Not development work, but it's where I learned to handle pressure, communicate clearly with
+              people who are stressed, and show up reliably. Those carry over.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Contact -->
+    <section class="section container" id="contact">
+      <div class="contact reveal">
+        <h2 class="contact-title">Looking for an internship where I can build.</h2>
+        <p class="contact-lede">
+          I'm available from May 2026 and keen to talk to any team doing full-stack work. Send me
+          anything — a question, a take-home, a code review of one of the projects above.
+        </p>
+        <a class="btn btn-primary btn-lg" href="mailto:yourname@example.com">yourname@example.com</a>
+        <p class="contact-alt">or reach me at <a href="tel:+6591234567">+65 9123 4567</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Your Name</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/Purebloodhuman" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:yourname@example.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
